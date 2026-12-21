@@ -1,0 +1,30 @@
+---
+import Base from "../../layouts/Base.astro";
+import { ESTATE_COUNT, ESTATE_KINDS, ESTATE_REPOS } from "../../lib/data";
+
+const kinds = Object.entries(ESTATE_KINDS).sort((a, b) => b[1] - a[1]);
+const repos = ESTATE_REPOS;
+---
+
+<Base title={`estate: ${ESTATE_COUNT} WyattAu repositories`}>
+  <h1>The WyattAu estate</h1>
+  <p class="muted">
+    Generated from the published meta-graph (estate-registries
+    <code>tools/mk_graph.py</code>). Every repository, its kind, and its
+    estate-internal dependencies.
+  </p>
+  <div class="stats">
+    <span><b>{ESTATE_COUNT}</b> repos</span>
+    {kinds.map(([k, n]) => <span><b>{n}</b> {k}</span>)}
+  </div>
+
+  <h2>All repositories</h2>
+  <div class="grid">
+    {repos.map((r) => (
+      <a class="card" href={`/estate/${r.slug}/`} style="text-decoration:none;color:inherit">
+        <h3>{r.name}</h3>
+        <p>{r.kind}{r.ci ? " · CI" : ""} · {r.estate_deps.length} estate deps</p>
+      </a>
+    ))}
+  </div>
+</Base>

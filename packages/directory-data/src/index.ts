@@ -77,3 +77,12 @@ export const allTags: { tag: string; count: number }[] = (() => {
 })();
 
 export const SITE_COUNT = sites.length;
+
+export {
+  ESTATE_COUNT,
+  ESTATE_KINDS,
+  ESTATE_REPOS,
+  estateDependents,
+  getEstateRepo,
+} from "./estate";
+export type { EstateRepo } from "./estate";

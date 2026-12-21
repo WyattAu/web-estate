@@ -1,0 +1,57 @@
+---
+import Base from "../../layouts/Base.astro";
+import { estateDependents, ESTATE_REPOS } from "../../lib/data";
+
+export function getStaticPaths() {
+  return ESTATE_REPOS.map((r) => ({ params: { slug: r.slug }, props: { repo: r } }));
+}
+
+const { repo } = Astro.props;
+const dependents = estateDependents(repo.slug);
+const ld = {
+  "@context": "https://schema.org",
+  "@type": "SoftwareSourceCode",
+  name: repo.name,
+  codeRepository: repo.github,
+  programmingLanguage: repo.kind,
+};
+---
+
+<Base title={`${repo.name}: WyattAu estate repository`}>
+  <script type="application/ld+json" set:html={JSON.stringify(ld)} />
+  <h1>{repo.name}</h1>
+  <p class="muted">
+    {repo.kind} repository in the WyattAu estate
+    {repo.ci ? ", CI enabled" : ""}.
+  </p>
+  <div class="stats">
+    <span><b>{repo.estate_deps.length}</b> estate deps</span>
+    <span><b>{dependents.length}</b> dependents</span>
+  </div>
+  <p>
+    <a href={repo.github}>GitHub</a>
+    {repo.crates ? <>{' · '}<a href={repo.crates}>crates.io</a></> : null}
+  </p>
+
+  <h2>Depends on</h2>
+  {repo.estate_deps.length ? (
+    <ul>
+      {repo.estate_deps.map((d) => (
+        <li><a href={`/estate/${d}/`}>{d}</a></li>
+      ))}
+    </ul>
+  ) : (
+    <p class="muted">No estate-internal dependencies.</p>
+  )}
+
+  <h2>Used by</h2>
+  {dependents.length ? (
+    <ul>
+      {dependents.map((d) => (
+        <li><a href={`/estate/${d.slug}/`}>{d.name}</a></li>
+      ))}
+    </ul>
+  ) : (
+    <p class="muted">No estate-internal dependents.</p>
+  )}
+</Base>
