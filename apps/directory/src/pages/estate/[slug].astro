@@ -1,6 +1,6 @@
 ---
 import Base from "../../layouts/Base.astro";
-import { estateDependents, ESTATE_REPOS } from "../../lib/data";
+import { estateDependents, ESTATE_REPOS, statusMetrics } from "../../lib/data";
 
 export function getStaticPaths() {
   return ESTATE_REPOS.map((r) => ({ params: { slug: r.slug }, props: { repo: r } }));
@@ -8,6 +8,7 @@ export function getStaticPaths() {
 
 const { repo } = Astro.props;
 const dependents = estateDependents(repo.slug);
+const status = statusMetrics(repo.slug);
 const ld = {
   "@context": "https://schema.org",
   "@type": "SoftwareSourceCode",
@@ -32,6 +33,20 @@ const ld = {
     <a href={repo.github}>GitHub</a>
     {repo.crates ? <>{' · '}<a href={repo.crates}>crates.io</a></> : null}
   </p>
+
+  <h2>Status</h2>
+  {status.length ? (
+    <table>
+      <thead><tr><th>Metric</th><th>Value</th><th>Label</th><th>Source</th></tr></thead>
+      <tbody>
+        {status.map((m) => (
+          <tr><td>{m.name}</td><td>{m.value}</td><td>{m.label}</td><td>{m.source}</td></tr>
+        ))}
+      </tbody>
+    </table>
+  ) : (
+    <p class="muted">No metrics snapshot collected yet.</p>
+  )}
 
   <h2>Depends on</h2>
   {repo.estate_deps.length ? (

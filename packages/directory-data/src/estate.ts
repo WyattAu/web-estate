@@ -6,6 +6,7 @@
 // the raw graph shape.
 
 import raw from "./data/estate.meta.graph.json";
+import snapshots from "./data/snapshots.json";
 
 interface GraphRepo {
   kind: string;
@@ -57,3 +58,28 @@ export function getEstateRepo(slug: string): EstateRepo | undefined {
 export function estateDependents(slug: string): EstateRepo[] {
   return ESTATE_REPOS.filter((r) => r.estate_deps.includes(slug));
 }
+
+export interface StatusMetric {
+  name: string;
+  value: string;
+  label: string;
+  source: string;
+}
+
+function fmt(m: { value: unknown; unit: string }): string {
+  if (m.unit === "ratio" && typeof m.value === "number")
+    return `${(m.value * 100).toFixed(1)} %`;
+  if (m.unit === "count" && typeof m.value === "number")
+    return m.value.toLocaleString("en-US");
+  return String(m.value);
+}
+
+/** Rendered status rows for a repo with a committed metrics snapshot. */
+export function statusMetrics(slug: string): StatusMetric[] {
+  const snap = (snapshots as Record<string, { data?: { metrics?: unknown[] } }>)[slug];
+  const metrics = snap?.data?.metrics ?? [];
+  return (metrics as { name: string; value: unknown; unit: string; label: string; source: string }[])
+    .map((m) => ({ name: m.name, value: fmt(m), label: m.label, source: m.source }));
+}
+
+export const STATUS_REPOS = Object.keys(snapshots).sort();

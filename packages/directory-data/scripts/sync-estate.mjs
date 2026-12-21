@@ -20,6 +20,10 @@ const targets = [
   ["docs/index.json", "estate.docs.index.json"],
 ];
 
+// Pilot repo snapshots (estate-metrics Phase 0): one status block per
+// repo that has a committed snapshot. Unknown repos are simply absent.
+const snapshotRepos = ["fetch-kit", "civil-date", "tape-kit"];
+
 let drift = 0;
 for (const [remote, local] of targets) {
   const res = await fetch(`${RAW}/${remote}`);
@@ -46,5 +50,29 @@ for (const [remote, local] of targets) {
     console.log(`sync-estate: wrote ${local} (${body.length} bytes)`);
   }
 }
+// Merge the pilot snapshots into one file.
+const snapshots = {};
+for (const repo of snapshotRepos) {
+  const res = await fetch(`https://raw.githubusercontent.com/WyattAu/${repo}/main/.estate/metrics/snapshot.json`);
+  if (res.ok) snapshots[repo] = JSON.parse(await res.text());
+}
+const snapPath = join(DATA, "snapshots.json");
+const sorted = Object.fromEntries(Object.entries(snapshots).sort());
+const snapBody = `${JSON.stringify(sorted, null, 1)}\n`;
+if (check) {
+  let current = null;
+  try {
+    current = await Bun.file(snapPath).text();
+  } catch {}
+  const norm = (t) => (t ?? "").replace(/"collected_at": "[^"]*"/g, '"collected_at": "X"');
+  if (norm(current) !== norm(snapBody)) {
+    console.error("sync-estate: snapshots.json: stale; run node scripts/sync-estate.mjs");
+    drift += 1;
+  }
+} else {
+  writeFileSync(snapPath, snapBody);
+  console.log(`sync-estate: wrote snapshots.json (${Object.keys(snapshots).length} repos)`);
+}
+
 if (check && drift > 0) process.exit(1);
 if (check) console.log("sync-estate: snapshots current");

@@ -84,5 +84,7 @@ export {
   ESTATE_REPOS,
   estateDependents,
   getEstateRepo,
+  STATUS_REPOS,
+  statusMetrics,
 } from "./estate";
-export type { EstateRepo } from "./estate";
+export type { EstateRepo, StatusMetric } from "./estate";
