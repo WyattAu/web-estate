@@ -5,3 +5,10 @@ compatibility_date = "2026-11-01"
 # The API for the deployed directory suite. Serves json-envelope responses
 # from the same @est kits the frontend uses; the search index runs here
 # server-side from the same fixture-shaped corpus.
+
+# D1 warehouse binding (estate-metrics). Optional at runtime: the
+# /api/estate/history endpoints return NotImplemented without it.
+[[d1_databases]]
+binding = "ESTATE_DB"
+database_name = "estate-metrics"
+database_id = "648cfbfd-7af7-4001-8844-545f94dc37c4"

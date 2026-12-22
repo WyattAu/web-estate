@@ -80,7 +80,12 @@ function summary(s: SiteRecord) {
   return { slug: s.slug, name: s.name, domain: s.domain, category: s.category?.replace(/\/$/, "") };
 }
 
-export function handleApiRequest(url: URL): RouteResult {
+export interface EstateDb {
+  /** Minimal D1-like surface: prepared statements with bind + all. */
+  prepare(query: string): { bind(...values: unknown[]): { all(): Promise<{ results: unknown[] }> } };
+}
+
+export function handleApiRequest(url: URL, estateDb?: EstateDb): RouteResult {
   const path = url.pathname.replace(/\/+$/, "");
 
   if (path === "/api/sites") {
@@ -143,6 +148,31 @@ export function handleApiRequest(url: URL): RouteResult {
     return ok({ success: true, data: { sites: sites.length } });
   }
 
+  if (path === "/api/estate/history") {
+    if (!estateDb) return fail("NotImplemented", "estate warehouse not configured");
+    const repo = url.searchParams.get("repo");
+    const metric = url.searchParams.get("metric");
+    if (!repo) return fail("BadRequest", "repo is required");
+    if (metric) {
+      return ok({
+        repo,
+        metric,
+        history: estateDb
+          .prepare(
+            "select m.value_num as value, s.commit_sha as commit_sha, s.collected_at as collected_at from metrics m join snapshots s on s.id = m.snapshot_id join repos r on r.id = s.repo_id where r.name = ?1 and m.name = ?2 order by s.collected_at",
+          )
+          .bind(repo, metric),
+      });
+    }
+    return ok({
+      repo,
+      history: estateDb
+        .prepare(
+          "select s.commit_sha as commit_sha, s.collected_at as collected_at, (select count(*) from metrics m where m.snapshot_id = s.id) as metrics from snapshots s join repos r on r.id = s.repo_id where r.name = ?1 order by s.collected_at",
+        )
+        .bind(repo),
+    });
+  }
   return fail("NotFound", `no route: ${path}`);
 }
 
@@ -170,7 +200,7 @@ function isSpanDoc(v: unknown): v is SpanDoc {
   );
 }
 
-export async function respond(req: Request): Promise<Response> {
+export async function respond(req: Request, estateDb?: EstateDb): Promise<Response> {
   const origin = req.headers.get("origin");
   const incomingTrace = req.headers.get("traceparent");
   const url = new URL(req.url);
@@ -202,6 +232,6 @@ export async function respond(req: Request): Promise<Response> {
   if (req.method !== "GET") {
     return envelopeResponse(fail("BadRequest", "method not allowed; GET only"), origin);
   }
-  const result = handleApiRequest(url);
+  const result = handleApiRequest(url, estateDb);
   return envelopeResponse(result, origin, incomingTrace);
 }
