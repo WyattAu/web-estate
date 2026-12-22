@@ -112,37 +112,33 @@ describe("directory-api dataset integrity", () => {
 });
 
 describe("estate history route", () => {
+  const rows = [
+    { commit_sha: "89bf496", collected_at: "2026-12-21T09:33:29Z", metrics: 6, value: 0.603 },
+    { commit_sha: "c10520c", collected_at: "2026-12-22T05:11:51Z", metrics: 6, value: 0.6 },
+  ];
   const mockDb = {
-    prepare: (query: string) => ({
-      bind: (..._values: unknown[]) => ({
-        all: async () => ({
-          results: [
-            { commit_sha: "89bf496", collected_at: "2026-12-21T09:33:29Z", metrics: 6, value: 0.603 },
-            { commit_sha: "c10520c", collected_at: "2026-12-22T05:11:51Z", metrics: 6, value: 0.6 },
-          ],
-        }),
-      }),
-    }),
+    prepare: () => ({ bind: () => ({ all: async () => ({ results: rows }) }) }),
   };
 
-  it("returns history rows for a repo", async () => {
-    const url = new URL("https://api.example/api/estate/history?repo=fetch-kit");
-    const res = handleApiRequest(url, mockDb as never);
+  test("returns history rows for a repo", async () => {
+    const res = await respond(new Request(url("/api/estate/history?repo=fetch-kit")), mockDb as never);
     expect(res.status).toBe(200);
-    const body = res.response as unknown as { data: { repo: string; history: unknown[] } };
-    expect((body.data as { repo: string }).repo).toBe("fetch-kit");
-    expect((body.data as { history: unknown[] }).history.length).toBe(2);
+    const body = (await res.json()) as { success: boolean; data: { repo: string; history: { commit_sha: string }[] } };
+    expect(body.success).toBe(true);
+    expect(body.data.repo).toBe("fetch-kit");
+    expect(body.data.history.length).toBe(2);
+    expect(body.data.history[0].commit_sha).toBe("89bf496");
   });
 
-  it("returns NotImplemented without a warehouse binding", async () => {
-    const url = new URL("https://api.example/api/estate/history?repo=fetch-kit");
-    const res = handleApiRequest(url);
-    expect(res.status).toBe(501);
+  test("returns Unavailable without a warehouse binding", async () => {
+    const res = await respond(new Request(url("/api/estate/history?repo=fetch-kit")));
+    expect(res.status).toBe(503);
   });
 
-  it("requires repo", async () => {
-    const url = new URL("https://api.example/api/estate/history");
-    const res = handleApiRequest(url, mockDb as never);
+  test("requires repo", async () => {
+    const res = await respond(new Request(url("/api/estate/history")));
     expect(res.status).toBe(400);
+    const body = (await res.json()) as { error: { code: string; message: string } };
+    expect(body.error.code).toBe("BadRequest");
   });
 });

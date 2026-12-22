@@ -148,31 +148,6 @@ export function handleApiRequest(url: URL, estateDb?: EstateDb): RouteResult {
     return ok({ success: true, data: { sites: sites.length } });
   }
 
-  if (path === "/api/estate/history") {
-    if (!estateDb) return fail("NotImplemented", "estate warehouse not configured");
-    const repo = url.searchParams.get("repo");
-    const metric = url.searchParams.get("metric");
-    if (!repo) return fail("BadRequest", "repo is required");
-    if (metric) {
-      return ok({
-        repo,
-        metric,
-        history: estateDb
-          .prepare(
-            "select m.value_num as value, s.commit_sha as commit_sha, s.collected_at as collected_at from metrics m join snapshots s on s.id = m.snapshot_id join repos r on r.id = s.repo_id where r.name = ?1 and m.name = ?2 order by s.collected_at",
-          )
-          .bind(repo, metric),
-      });
-    }
-    return ok({
-      repo,
-      history: estateDb
-        .prepare(
-          "select s.commit_sha as commit_sha, s.collected_at as collected_at, (select count(*) from metrics m where m.snapshot_id = s.id) as metrics from snapshots s join repos r on r.id = s.repo_id where r.name = ?1 order by s.collected_at",
-        )
-        .bind(repo),
-    });
-  }
   return fail("NotFound", `no route: ${path}`);
 }
 
@@ -231,6 +206,25 @@ export async function respond(req: Request, estateDb?: EstateDb): Promise<Respon
 
   if (req.method !== "GET") {
     return envelopeResponse(fail("BadRequest", "method not allowed; GET only"), origin);
+  }
+  if (url.pathname.replace(/\/+$/, "") === "/api/estate/history") {
+    if (!estateDb) {
+      return envelopeResponse(fail("Unavailable", "estate warehouse not configured"), origin, incomingTrace);
+    }
+    const repo = url.searchParams.get("repo");
+    const metric = url.searchParams.get("metric");
+    if (!repo) {
+      return envelopeResponse(fail("BadRequest", "repo is required"), origin, incomingTrace);
+    }
+    const metricQuery = metric
+      ? "select m.value_num as value, s.commit_sha as commit_sha, s.collected_at as collected_at from metrics m join snapshots s on s.id = m.snapshot_id join repos r on r.id = s.repo_id where r.name = ?1 and m.name = ?2 order by s.collected_at"
+      : "select s.commit_sha as commit_sha, s.collected_at as collected_at, (select count(*) from metrics m where m.snapshot_id = s.id) as metrics from snapshots s join repos r on r.id = s.repo_id where r.name = ?1 order by s.collected_at";
+    try {
+      const { results } = await estateDb.prepare(metricQuery).bind(...(metric ? [repo, metric] : [repo])).all();
+      return envelopeResponse(ok({ repo, metric, history: results }), origin, incomingTrace);
+    } catch (e) {
+      return envelopeResponse(fail("Internal", `warehouse query failed: ${String(e).slice(0, 160)}`), origin, incomingTrace);
+    }
   }
   const result = handleApiRequest(url, estateDb);
   return envelopeResponse(result, origin, incomingTrace);
