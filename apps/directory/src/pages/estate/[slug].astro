@@ -1,6 +1,7 @@
 ---
 import Base from "../../layouts/Base.astro";
 import { estateDependents, ESTATE_REPOS, statusMetrics } from "../../lib/data";
+import { fetchMetricHistory, historySparklines } from "../../lib/history";
 
 export function getStaticPaths() {
   return ESTATE_REPOS.map((r) => ({ params: { slug: r.slug }, props: { repo: r } }));
@@ -9,6 +10,12 @@ export function getStaticPaths() {
 const { repo } = Astro.props;
 const dependents = estateDependents(repo.slug);
 const status = statusMetrics(repo.slug);
+const numeric = statusMetrics(repo.slug).filter((m) => m.unit !== "text");
+const sparklines = (
+  await Promise.all(numeric.map((m) => fetchMetricHistory(repo.slug, m.name)))
+)
+  .flatMap((h) => historySparklines(h))
+  .sort((a, b) => a.metric.localeCompare(b.metric));
 const ld = {
   "@context": "https://schema.org",
   "@type": "SoftwareSourceCode",
@@ -46,6 +53,20 @@ const ld = {
     </table>
   ) : (
     <p class="muted">No metrics snapshot collected yet.</p>
+  )}
+
+  <h2>Trends</h2>
+  {sparklines.length ? (
+    <table>
+      <thead><tr><th>Metric</th><th>Trend</th><th>Points</th></tr></thead>
+      <tbody>
+        {sparklines.map((s) => (
+          <tr><td>{s.metric}</td><td set:html={s.svg} /><td>{s.points}</td></tr>
+        ))}
+      </tbody>
+    </table>
+  ) : (
+    <p class="muted">No trend data yet; sparklines appear once the warehouse holds multiple snapshots.</p>
   )}
 
   <h2>Depends on</h2>
