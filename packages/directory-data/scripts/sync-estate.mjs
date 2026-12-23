@@ -13,6 +13,8 @@ import { join } from "node:path";
 
 const RAW = "https://raw.githubusercontent.com/WyattAu/estate-registries/master";
 const DATA = join(import.meta.dir, "..", "src", "data");
+// REQ-SITE-SYNC: the committed snapshots must equal the canon sources;
+// --check is the drift gate wired into the build.
 const check = process.argv.includes("--check");
 
 const targets = [

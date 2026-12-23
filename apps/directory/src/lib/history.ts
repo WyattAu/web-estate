@@ -34,6 +34,9 @@ export interface Sparkline {
 const W = 120;
 const H = 24;
 
+// REQ-SITE-SPARK: build-time trend sparklines from the warehouse
+// history API (see docs/estate-metrics/11-site-ingestion.md).
+
 /** Inline SVG polyline for one numeric series; unitless, no axis chrome. */
 export function sparkline(points: { value: number }[]): string {
   const vals = points.map((p) => p.value);
