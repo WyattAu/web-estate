@@ -1,364 +1,2340 @@
 {
- "civil-date": {
+ "a11y-kit": {
   "data": {
-   "collected_at": "2026-12-21T09:35:06Z",
-   "commit": "29cca43",
-   "families": {
-    "cargo": {
-     "data": {
-      "crate": "civil-date",
-      "downloads": 297,
-      "downloads_recent": 297,
-      "source": "https://crates.io/crates/civil-date",
-      "status": "ok",
-      "version_local": "0.2.0",
-      "version_published": "0.2.0",
-      "workspace_crates": 1
-     },
-     "fmt": "estate.data",
-     "kind": "estate.metrics.cargo",
-     "updated_at": "2026-12-21T09:35:04Z",
-     "ver": 1
-    },
-    "ci": {
-     "data": {
-      "last_failure": {
-       "at": "2026-12-09T13:01:49Z",
-       "workflow": ".github/workflows/ci.yml"
-      },
-      "pass_rate": 0.4,
-      "repo": "WyattAu/civil-date",
-      "runs_completed": 10,
-      "runs_success": 4,
-      "source": "https://github.com/WyattAu/civil-date/actions",
-      "status": "ok",
-      "window_days": 30
-     },
-     "fmt": "estate.data",
-     "kind": "estate.metrics.ci",
-     "updated_at": "2026-12-21T09:35:05Z",
-     "ver": 1
-    },
-    "security": {
-     "data": {
-      "advisories": [
-       {
-        "id": "RUSTSEC-2026-0649",
-        "package": "serde_json",
-        "title": "Deserializing RawValue from Map skips JSON validation"
-       },
-       {
-        "id": "RUSTSEC-2026-0650",
-        "package": "serde_json",
-        "title": "Parsing Value from untrusted input can overflow stack"
-       },
-       {
-        "id": "RUSTSEC-2026-0659",
-        "package": "serde_json",
-        "title": "Deserialization of `bool` in a map key can produce non-UTF-8 error message"
-       }
-      ],
-      "advisories_open": 3,
-      "source": "cargo audit (civil-date)",
-      "status": "ok"
-     },
-     "fmt": "estate.data",
-     "kind": "estate.metrics.security",
-     "updated_at": "2026-12-21T09:35:06Z",
-     "ver": 1
-    }
-   },
    "metrics": [
     {
-     "label": "measured",
-     "name": "cargo.version.published",
-     "source": "https://crates.io/crates/civil-date",
-     "unit": "text",
-     "value": "0.2.0"
-    },
-    {
-     "label": "measured",
      "name": "cargo.downloads",
-     "source": "https://crates.io/crates/civil-date",
-     "unit": "count",
-     "value": 297
+     "value": 801,
+     "unit": "count"
     },
     {
-     "label": "measured",
-     "name": "workspace.crate_count",
-     "source": "cargo metadata",
-     "unit": "count",
-     "value": 1
+     "name": "cargo.version.published",
+     "value": "0.2.1",
+     "unit": "text"
     },
     {
-     "label": "measured",
      "name": "ci.pass_rate.30d",
-     "source": "https://github.com/WyattAu/civil-date/actions",
-     "unit": "ratio",
-     "value": 0.4
+     "value": 1,
+     "unit": "ratio"
     },
     {
-     "label": "measured",
      "name": "ci.runs_completed.30d",
-     "source": "https://github.com/WyattAu/civil-date/actions",
-     "unit": "count",
-     "value": 10
+     "value": 26,
+     "unit": "count"
     },
     {
-     "label": "measured",
      "name": "security.advisories.open",
-     "source": "cargo audit",
-     "unit": "count",
-     "value": 3
+     "value": 0,
+     "unit": "count"
+    },
+    {
+     "name": "workspace.crate_count",
+     "value": 1,
+     "unit": "count"
     }
    ],
-   "repo": "civil-date",
-   "repo_slug": "WyattAu/civil-date"
-  },
-  "fmt": "estate.data",
-  "kind": "estate.metrics.snapshot",
-  "updated_at": "2026-12-21T09:35:06Z",
-  "ver": 1
+   "collected_at": "2026-12-27T05:02:49Z"
+  }
+ },
+ "accessctl": {
+  "data": {
+   "metrics": [
+    {
+     "name": "cargo.downloads",
+     "value": 986,
+     "unit": "count"
+    },
+    {
+     "name": "cargo.version.published",
+     "value": "0.1.3",
+     "unit": "text"
+    },
+    {
+     "name": "ci.pass_rate.30d",
+     "value": 0.75,
+     "unit": "ratio"
+    },
+    {
+     "name": "ci.runs_completed.30d",
+     "value": 60,
+     "unit": "count"
+    },
+    {
+     "name": "security.advisories.open",
+     "value": 6,
+     "unit": "count"
+    },
+    {
+     "name": "workspace.crate_count",
+     "value": 1,
+     "unit": "count"
+    }
+   ],
+   "collected_at": "2026-12-27T05:02:55Z"
+  }
+ },
+ "actor-kit": {
+  "data": {
+   "metrics": [
+    {
+     "name": "cargo.downloads",
+     "value": 2004,
+     "unit": "count"
+    },
+    {
+     "name": "cargo.version.published",
+     "value": "0.2.7",
+     "unit": "text"
+    },
+    {
+     "name": "ci.pass_rate.30d",
+     "value": 0.6,
+     "unit": "ratio"
+    },
+    {
+     "name": "ci.runs_completed.30d",
+     "value": 60,
+     "unit": "count"
+    },
+    {
+     "name": "security.advisories.open",
+     "value": 0,
+     "unit": "count"
+    },
+    {
+     "name": "workspace.crate_count",
+     "value": 1,
+     "unit": "count"
+    }
+   ],
+   "collected_at": "2026-12-27T05:03:01Z"
+  }
+ },
+ "aether-core": {
+  "data": {
+   "metrics": [
+    {
+     "name": "cargo.downloads",
+     "value": 636,
+     "unit": "count"
+    },
+    {
+     "name": "cargo.version.published",
+     "value": "0.1.5",
+     "unit": "text"
+    },
+    {
+     "name": "ci.pass_rate.30d",
+     "value": 0.467,
+     "unit": "ratio"
+    },
+    {
+     "name": "ci.runs_completed.30d",
+     "value": 60,
+     "unit": "count"
+    },
+    {
+     "name": "security.advisories.open",
+     "value": 82,
+     "unit": "count"
+    },
+    {
+     "name": "workspace.crate_count",
+     "value": 1,
+     "unit": "count"
+    }
+   ],
+   "collected_at": "2026-12-26T20:12:22Z"
+  }
+ },
+ "ai-memory": {
+  "data": {
+   "metrics": [
+    {
+     "name": "cargo.downloads",
+     "value": 677,
+     "unit": "count"
+    },
+    {
+     "name": "cargo.version.published",
+     "value": "1.0.4",
+     "unit": "text"
+    },
+    {
+     "name": "ci.pass_rate.30d",
+     "value": 0.8,
+     "unit": "ratio"
+    },
+    {
+     "name": "ci.runs_completed.30d",
+     "value": 5,
+     "unit": "count"
+    },
+    {
+     "name": "security.advisories.open",
+     "value": 10,
+     "unit": "count"
+    },
+    {
+     "name": "workspace.crate_count",
+     "value": 1,
+     "unit": "count"
+    }
+   ],
+   "collected_at": "2026-12-27T05:03:14Z"
+  }
+ },
+ "alertkit": {
+  "data": {
+   "metrics": [
+    {
+     "name": "cargo.downloads",
+     "value": 79,
+     "unit": "count"
+    },
+    {
+     "name": "cargo.version.published",
+     "value": "0.1.0",
+     "unit": "text"
+    },
+    {
+     "name": "ci.pass_rate.30d",
+     "value": 0.857,
+     "unit": "ratio"
+    },
+    {
+     "name": "ci.runs_completed.30d",
+     "value": 14,
+     "unit": "count"
+    },
+    {
+     "name": "code.files",
+     "value": 5,
+     "unit": "count"
+    },
+    {
+     "name": "code.lines",
+     "value": 637,
+     "unit": "count"
+    },
+    {
+     "name": "code.msrv",
+     "value": "1.85",
+     "unit": "text"
+    },
+    {
+     "name": "code.unsafe_blocks",
+     "value": 1,
+     "unit": "count"
+    },
+    {
+     "name": "code.unwraps",
+     "value": 0,
+     "unit": "count"
+    },
+    {
+     "name": "graph.deps_direct",
+     "value": 7,
+     "unit": "count"
+    },
+    {
+     "name": "graph.duplicate_crates",
+     "value": 7,
+     "unit": "count"
+    },
+    {
+     "name": "graph.lock_packages",
+     "value": 228,
+     "unit": "count"
+    },
+    {
+     "name": "progress.fixme",
+     "value": 0,
+     "unit": "count"
+    },
+    {
+     "name": "progress.open_issues",
+     "value": 0,
+     "unit": "count"
+    },
+    {
+     "name": "progress.todo",
+     "value": 0,
+     "unit": "count"
+    },
+    {
+     "name": "security.advisories.open",
+     "value": 1,
+     "unit": "count"
+    },
+    {
+     "name": "security.secrets_found",
+     "value": 0,
+     "unit": "count"
+    },
+    {
+     "name": "workspace.crate_count",
+     "value": 1,
+     "unit": "count"
+    }
+   ],
+   "collected_at": "2026-12-27T05:30:47Z"
+  }
+ },
+ "algo-kit": {
+  "data": {
+   "metrics": [
+    {
+     "name": "ci.pass_rate.30d",
+     "value": 0.5,
+     "unit": "ratio"
+    },
+    {
+     "name": "ci.runs_completed.30d",
+     "value": 36,
+     "unit": "count"
+    },
+    {
+     "name": "security.advisories.open",
+     "value": 0,
+     "unit": "count"
+    }
+   ],
+   "collected_at": "2026-12-27T05:02:44Z"
+  }
+ },
+ "alloc-kit": {
+  "data": {
+   "metrics": [
+    {
+     "name": "cargo.downloads",
+     "value": 641,
+     "unit": "count"
+    },
+    {
+     "name": "cargo.version.published",
+     "value": "0.1.0",
+     "unit": "text"
+    },
+    {
+     "name": "ci.pass_rate.30d",
+     "value": 0.407,
+     "unit": "ratio"
+    },
+    {
+     "name": "ci.runs_completed.30d",
+     "value": 27,
+     "unit": "count"
+    },
+    {
+     "name": "security.advisories.open",
+     "value": 0,
+     "unit": "count"
+    },
+    {
+     "name": "workspace.crate_count",
+     "value": 1,
+     "unit": "count"
+    }
+   ],
+   "collected_at": "2026-12-27T05:02:06Z"
+  }
+ },
+ "alloc-suite": {
+  "data": {
+   "metrics": [
+    {
+     "name": "ci.pass_rate.30d",
+     "value": 0.483,
+     "unit": "ratio"
+    },
+    {
+     "name": "ci.runs_completed.30d",
+     "value": 60,
+     "unit": "count"
+    },
+    {
+     "name": "code.files",
+     "value": 41,
+     "unit": "count"
+    },
+    {
+     "name": "code.lines",
+     "value": 7334,
+     "unit": "count"
+    },
+    {
+     "name": "code.msrv",
+     "value": "1.85",
+     "unit": "text"
+    },
+    {
+     "name": "code.unsafe_blocks",
+     "value": 220,
+     "unit": "count"
+    },
+    {
+     "name": "code.unwraps",
+     "value": 164,
+     "unit": "count"
+    },
+    {
+     "name": "graph.deps_direct",
+     "value": 0,
+     "unit": "count"
+    },
+    {
+     "name": "graph.duplicate_crates",
+     "value": 1,
+     "unit": "count"
+    },
+    {
+     "name": "graph.lock_packages",
+     "value": 78,
+     "unit": "count"
+    },
+    {
+     "name": "progress.fixme",
+     "value": 0,
+     "unit": "count"
+    },
+    {
+     "name": "progress.open_issues",
+     "value": 0,
+     "unit": "count"
+    },
+    {
+     "name": "progress.todo",
+     "value": 2,
+     "unit": "count"
+    },
+    {
+     "name": "security.advisories.open",
+     "value": 0,
+     "unit": "count"
+    },
+    {
+     "name": "security.secrets_found",
+     "value": 0,
+     "unit": "count"
+    }
+   ],
+   "collected_at": "2026-12-26T20:12:36Z"
+  }
+ },
+ "analytics-kit": {
+  "data": {
+   "metrics": [
+    {
+     "name": "cargo.downloads",
+     "value": 5,
+     "unit": "count"
+    },
+    {
+     "name": "cargo.version.published",
+     "value": "0.2.0",
+     "unit": "text"
+    },
+    {
+     "name": "ci.pass_rate.30d",
+     "value": 0.385,
+     "unit": "ratio"
+    },
+    {
+     "name": "ci.runs_completed.30d",
+     "value": 52,
+     "unit": "count"
+    },
+    {
+     "name": "security.advisories.open",
+     "value": 0,
+     "unit": "count"
+    },
+    {
+     "name": "workspace.crate_count",
+     "value": 1,
+     "unit": "count"
+    }
+   ],
+   "collected_at": "2026-12-26T20:11:58Z"
+  }
+ },
+ "aperture-vault": {
+  "data": {
+   "metrics": [
+    {
+     "name": "bench.cas-get.1kib.p50",
+     "value": 0.0022544308390022674,
+     "unit": "millis"
+    },
+    {
+     "name": "bench.cas-get.1kib.p95",
+     "value": 0.0023001783824640964,
+     "unit": "millis"
+    },
+    {
+     "name": "bench.cas-get.1kib.p99",
+     "value": 0.0023109708454810496,
+     "unit": "millis"
+    },
+    {
+     "name": "bench.cas-get.1mib.p50",
+     "value": 0.0676098380952381,
+     "unit": "millis"
+    },
+    {
+     "name": "bench.cas-get.1mib.p95",
+     "value": 0.07775492457912457,
+     "unit": "millis"
+    },
+    {
+     "name": "bench.cas-get.1mib.p99",
+     "value": 0.07994536280701754,
+     "unit": "millis"
+    },
+    {
+     "name": "bench.cas-get.64kib.p50",
+     "value": 0.005936607142857143,
+     "unit": "millis"
+    },
+    {
+     "name": "bench.cas-get.64kib.p95",
+     "value": 0.006448142616642616,
+     "unit": "millis"
+    },
+    {
+     "name": "bench.cas-get.64kib.p99",
+     "value": 0.006509531426011264,
+     "unit": "millis"
+    },
+    {
+     "name": "bench.cas-hash.1kib.p50",
+     "value": 0.0008716198838606327,
+     "unit": "millis"
+    },
+    {
+     "name": "bench.cas-hash.1kib.p95",
+     "value": 0.0008791847016419704,
+     "unit": "millis"
+    },
+    {
+     "name": "bench.cas-hash.1kib.p99",
+     "value": 0.000881688986784141,
+     "unit": "millis"
+    },
+    {
+     "name": "bench.cas-hash.1mib.p50",
+     "value": 0.26577930555555557,
+     "unit": "millis"
+    },
+    {
+     "name": "bench.cas-hash.1mib.p95",
+     "value": 0.27414503611111113,
+     "unit": "millis"
+    },
+    {
+     "name": "bench.cas-hash.1mib.p99",
+     "value": 0.27645585294117647,
+     "unit": "millis"
+    },
+    {
+     "name": "bench.cas-hash.64kib.p50",
+     "value": 0.018460298353909464,
+     "unit": "millis"
+    },
+    {
+     "name": "bench.cas-hash.64kib.p95",
+     "value": 0.018815767806267807,
+     "unit": "millis"
+    },
+    {
+     "name": "bench.cas-hash.64kib.p99",
+     "value": 0.01918422145061728,
+     "unit": "millis"
+    },
+    {
+     "name": "bench.cas-put.1kib.p50",
+     "value": 0.030161974137931036,
+     "unit": "millis"
+    },
+    {
+     "name": "bench.cas-put.1kib.p95",
+     "value": 0.03370466206896552,
+     "unit": "millis"
+    },
+    {
+     "name": "bench.cas-put.1kib.p99",
+     "value": 0.03432829286726499,
+     "unit": "millis"
+    },
+    {
+     "name": "bench.cas-put.1mib.p50",
+     "value": 0.5288453671875,
+     "unit": "millis"
+    },
+    {
+     "name": "bench.cas-put.1mib.p95",
+     "value": 0.5952169897959183,
+     "unit": "millis"
+    },
+    {
+     "name": "bench.cas-put.1mib.p99",
+     "value": 0.624918,
+     "unit": "millis"
+    },
+    {
+     "name": "bench.cas-put.64kib.p50",
+     "value": 0.05978602806122449,
+     "unit": "millis"
+    },
+    {
+     "name": "bench.cas-put.64kib.p95",
+     "value": 0.06354553583333333,
+     "unit": "millis"
+    },
+    {
+     "name": "bench.cas-put.64kib.p99",
+     "value": 0.06885570833333333,
+     "unit": "millis"
+    },
+    {
+     "name": "bench.cas-verify.1kib.p50",
+     "value": 0.0057357568774815655,
+     "unit": "millis"
+    },
+    {
+     "name": "bench.cas-verify.1kib.p95",
+     "value": 0.005809519725913621,
+     "unit": "millis"
+    },
+    {
+     "name": "bench.cas-verify.1kib.p99",
+     "value": 0.0058394312374389894,
+     "unit": "millis"
+    },
+    {
+     "name": "bench.cas-verify.1mib.p50",
+     "value": 0.3471478020833333,
+     "unit": "millis"
+    },
+    {
+     "name": "bench.cas-verify.1mib.p95",
+     "value": 0.3821944888888889,
+     "unit": "millis"
+    },
+    {
+     "name": "bench.cas-verify.1mib.p99",
+     "value": 0.3875492,
+     "unit": "millis"
+    },
+    {
+     "name": "bench.cas-verify.64kib.p50",
+     "value": 0.023323885509838996,
+     "unit": "millis"
+    },
+    {
+     "name": "bench.cas-verify.64kib.p95",
+     "value": 0.023686837209302324,
+     "unit": "millis"
+    },
+    {
+     "name": "bench.cas-verify.64kib.p99",
+     "value": 0.024265244068592907,
+     "unit": "millis"
+    },
+    {
+     "name": "ci.pass_rate.30d",
+     "value": 0.417,
+     "unit": "ratio"
+    },
+    {
+     "name": "ci.runs_completed.30d",
+     "value": 36,
+     "unit": "count"
+    },
+    {
+     "name": "code.files",
+     "value": 34,
+     "unit": "count"
+    },
+    {
+     "name": "code.lines",
+     "value": 10128,
+     "unit": "count"
+    },
+    {
+     "name": "code.msrv",
+     "value": "1.85",
+     "unit": "text"
+    },
+    {
+     "name": "code.unsafe_blocks",
+     "value": 1,
+     "unit": "count"
+    },
+    {
+     "name": "code.unwraps",
+     "value": 385,
+     "unit": "count"
+    },
+    {
+     "name": "graph.deps_direct",
+     "value": 0,
+     "unit": "count"
+    },
+    {
+     "name": "graph.duplicate_crates",
+     "value": 10,
+     "unit": "count"
+    },
+    {
+     "name": "graph.lock_packages",
+     "value": 261,
+     "unit": "count"
+    },
+    {
+     "name": "progress.fixme",
+     "value": 0,
+     "unit": "count"
+    },
+    {
+     "name": "progress.open_issues",
+     "value": 2,
+     "unit": "count"
+    },
+    {
+     "name": "progress.todo",
+     "value": 0,
+     "unit": "count"
+    },
+    {
+     "name": "security.advisories.open",
+     "value": 14,
+     "unit": "count"
+    },
+    {
+     "name": "security.secrets_found",
+     "value": 0,
+     "unit": "count"
+    },
+    {
+     "name": "size.artifacts",
+     "value": 3,
+     "unit": "count"
+    },
+    {
+     "name": "size.largest_bytes",
+     "value": 0,
+     "unit": "bytes"
+    },
+    {
+     "name": "size.total_bytes",
+     "value": 0,
+     "unit": "bytes"
+    }
+   ],
+   "collected_at": "2026-12-27T05:14:06Z"
+  }
+ },
+ "api-types": {
+  "data": {
+   "metrics": [
+    {
+     "name": "cargo.downloads",
+     "value": 800,
+     "unit": "count"
+    },
+    {
+     "name": "cargo.version.published",
+     "value": "0.1.2",
+     "unit": "text"
+    },
+    {
+     "name": "ci.pass_rate.30d",
+     "value": 0.455,
+     "unit": "ratio"
+    },
+    {
+     "name": "ci.runs_completed.30d",
+     "value": 33,
+     "unit": "count"
+    },
+    {
+     "name": "security.advisories.open",
+     "value": 3,
+     "unit": "count"
+    },
+    {
+     "name": "workspace.crate_count",
+     "value": 1,
+     "unit": "count"
+    }
+   ],
+   "collected_at": "2026-12-27T05:03:30Z"
+  }
+ },
+ "app-error": {
+  "data": {
+   "metrics": [
+    {
+     "name": "cargo.downloads",
+     "value": 1391,
+     "unit": "count"
+    },
+    {
+     "name": "cargo.version.published",
+     "value": "0.3.1",
+     "unit": "text"
+    },
+    {
+     "name": "ci.pass_rate.30d",
+     "value": 0.538,
+     "unit": "ratio"
+    },
+    {
+     "name": "ci.runs_completed.30d",
+     "value": 39,
+     "unit": "count"
+    },
+    {
+     "name": "security.advisories.open",
+     "value": 3,
+     "unit": "count"
+    },
+    {
+     "name": "workspace.crate_count",
+     "value": 1,
+     "unit": "count"
+    }
+   ],
+   "collected_at": "2026-12-27T05:03:36Z"
+  }
+ },
+ "archive-kit": {
+  "data": {
+   "metrics": [
+    {
+     "name": "cargo.downloads",
+     "value": 46,
+     "unit": "count"
+    },
+    {
+     "name": "cargo.version.published",
+     "value": "0.1.0",
+     "unit": "text"
+    },
+    {
+     "name": "ci.pass_rate.30d",
+     "value": 0.25,
+     "unit": "ratio"
+    },
+    {
+     "name": "ci.runs_completed.30d",
+     "value": 12,
+     "unit": "count"
+    },
+    {
+     "name": "security.advisories.open",
+     "value": 0,
+     "unit": "count"
+    },
+    {
+     "name": "workspace.crate_count",
+     "value": 1,
+     "unit": "count"
+    }
+   ],
+   "collected_at": "2026-12-27T05:03:40Z"
+  }
+ },
+ "argus": {
+  "data": {
+   "metrics": [
+    {
+     "name": "bench.search-ingest.add-commit-10.p50",
+     "value": 35.89850766666667,
+     "unit": "millis"
+    },
+    {
+     "name": "bench.search-ingest.add-commit-10.p95",
+     "value": 37.6577612,
+     "unit": "millis"
+    },
+    {
+     "name": "bench.search-ingest.add-commit-10.p99",
+     "value": 37.6577612,
+     "unit": "millis"
+    },
+    {
+     "name": "bench.search-query.top10.100.p50",
+     "value": 0.03974975720930233,
+     "unit": "millis"
+    },
+    {
+     "name": "bench.search-query.top10.100.p95",
+     "value": 0.04063960571428571,
+     "unit": "millis"
+    },
+    {
+     "name": "bench.search-query.top10.100.p99",
+     "value": 0.041615066666666665,
+     "unit": "millis"
+    },
+    {
+     "name": "bench.search-query.top10.1000.p50",
+     "value": 0.08507651363636363,
+     "unit": "millis"
+    },
+    {
+     "name": "bench.search-query.top10.1000.p95",
+     "value": 0.08785908333333332,
+     "unit": "millis"
+    },
+    {
+     "name": "bench.search-query.top10.1000.p99",
+     "value": 0.09006783333333333,
+     "unit": "millis"
+    },
+    {
+     "name": "bench.search-query.top100.100.p50",
+     "value": 0.07145376595744682,
+     "unit": "millis"
+    },
+    {
+     "name": "bench.search-query.top100.100.p95",
+     "value": 0.0725603696013289,
+     "unit": "millis"
+    },
+    {
+     "name": "bench.search-query.top100.100.p99",
+     "value": 0.07312601785714286,
+     "unit": "millis"
+    },
+    {
+     "name": "bench.search-query.top100.1000.p50",
+     "value": 0.2359037387755102,
+     "unit": "millis"
+    },
+    {
+     "name": "bench.search-query.top100.1000.p95",
+     "value": 0.2443917590909091,
+     "unit": "millis"
+    },
+    {
+     "name": "bench.search-query.top100.1000.p99",
+     "value": 0.24545443773584907,
+     "unit": "millis"
+    },
+    {
+     "name": "cargo.downloads",
+     "value": 197,
+     "unit": "count"
+    },
+    {
+     "name": "cargo.version.published",
+     "value": "0.0.0",
+     "unit": "text"
+    },
+    {
+     "name": "ci.pass_rate.30d",
+     "value": 0.391,
+     "unit": "ratio"
+    },
+    {
+     "name": "ci.runs_completed.30d",
+     "value": 23,
+     "unit": "count"
+    },
+    {
+     "name": "code.files",
+     "value": 16,
+     "unit": "count"
+    },
+    {
+     "name": "code.lines",
+     "value": 3183,
+     "unit": "count"
+    },
+    {
+     "name": "code.msrv",
+     "value": "1.85",
+     "unit": "text"
+    },
+    {
+     "name": "code.unsafe_blocks",
+     "value": 2,
+     "unit": "count"
+    },
+    {
+     "name": "code.unwraps",
+     "value": 5,
+     "unit": "count"
+    },
+    {
+     "name": "graph.deps_direct",
+     "value": 41,
+     "unit": "count"
+    },
+    {
+     "name": "graph.duplicate_crates",
+     "value": 28,
+     "unit": "count"
+    },
+    {
+     "name": "graph.lock_packages",
+     "value": 582,
+     "unit": "count"
+    },
+    {
+     "name": "progress.fixme",
+     "value": 0,
+     "unit": "count"
+    },
+    {
+     "name": "progress.open_issues",
+     "value": 0,
+     "unit": "count"
+    },
+    {
+     "name": "progress.todo",
+     "value": 0,
+     "unit": "count"
+    },
+    {
+     "name": "security.advisories.open",
+     "value": 7,
+     "unit": "count"
+    },
+    {
+     "name": "security.secrets_found",
+     "value": 0,
+     "unit": "count"
+    },
+    {
+     "name": "size.artifacts",
+     "value": 4,
+     "unit": "count"
+    },
+    {
+     "name": "size.largest_bytes",
+     "value": 20272752,
+     "unit": "bytes"
+    },
+    {
+     "name": "size.total_bytes",
+     "value": 20272752,
+     "unit": "bytes"
+    },
+    {
+     "name": "workspace.crate_count",
+     "value": 3,
+     "unit": "count"
+    }
+   ],
+   "collected_at": "2026-12-27T05:10:15Z"
+  }
+ },
+ "atomic-write-kit": {
+  "data": {
+   "metrics": [
+    {
+     "name": "cargo.downloads",
+     "value": 897,
+     "unit": "count"
+    },
+    {
+     "name": "cargo.version.published",
+     "value": "0.1.1",
+     "unit": "text"
+    },
+    {
+     "name": "ci.pass_rate.30d",
+     "value": 0.8,
+     "unit": "ratio"
+    },
+    {
+     "name": "ci.runs_completed.30d",
+     "value": 10,
+     "unit": "count"
+    },
+    {
+     "name": "security.advisories.open",
+     "value": 0,
+     "unit": "count"
+    },
+    {
+     "name": "workspace.crate_count",
+     "value": 1,
+     "unit": "count"
+    }
+   ],
+   "collected_at": "2026-12-27T05:01:51Z"
+  }
+ },
+ "audiobook-core": {
+  "data": {
+   "metrics": [
+    {
+     "name": "cargo.downloads",
+     "value": 603,
+     "unit": "count"
+    },
+    {
+     "name": "cargo.version.published",
+     "value": "0.5.1",
+     "unit": "text"
+    },
+    {
+     "name": "ci.pass_rate.30d",
+     "value": 0.455,
+     "unit": "ratio"
+    },
+    {
+     "name": "ci.runs_completed.30d",
+     "value": 44,
+     "unit": "count"
+    },
+    {
+     "name": "security.advisories.open",
+     "value": 0,
+     "unit": "count"
+    },
+    {
+     "name": "workspace.crate_count",
+     "value": 1,
+     "unit": "count"
+    }
+   ],
+   "collected_at": "2026-12-27T05:03:45Z"
+  }
+ },
+ "auditlog": {
+  "data": {
+   "metrics": [
+    {
+     "name": "bench.audit-chain-verify-large.p50",
+     "value": 3.023703411764706,
+     "unit": "millis"
+    },
+    {
+     "name": "bench.audit-chain-verify-large.p95",
+     "value": 3.4442958823529413,
+     "unit": "millis"
+    },
+    {
+     "name": "bench.audit-chain-verify-large.p99",
+     "value": 3.4599747647058825,
+     "unit": "millis"
+    },
+    {
+     "name": "bench.audit-chain-verify-medium.p50",
+     "value": 0.28913994623655914,
+     "unit": "millis"
+    },
+    {
+     "name": "bench.audit-chain-verify-medium.p95",
+     "value": 0.29488645,
+     "unit": "millis"
+    },
+    {
+     "name": "bench.audit-chain-verify-medium.p99",
+     "value": 0.29615332653061227,
+     "unit": "millis"
+    },
+    {
+     "name": "bench.audit-chain-verify-small.p50",
+     "value": 0.03209811884550085,
+     "unit": "millis"
+    },
+    {
+     "name": "bench.audit-chain-verify-small.p95",
+     "value": 0.03264200474383302,
+     "unit": "millis"
+    },
+    {
+     "name": "bench.audit-chain-verify-small.p99",
+     "value": 0.03285170023603461,
+     "unit": "millis"
+    },
+    {
+     "name": "bench.audit-entry-compute-hash.p50",
+     "value": 0.00286680462962963,
+     "unit": "millis"
+    },
+    {
+     "name": "bench.audit-entry-compute-hash.p95",
+     "value": 0.002920658563899868,
+     "unit": "millis"
+    },
+    {
+     "name": "bench.audit-entry-compute-hash.p99",
+     "value": 0.002964637855072464,
+     "unit": "millis"
+    },
+    {
+     "name": "bench.audit-entry-creation.p50",
+     "value": 0.0034937194192552574,
+     "unit": "millis"
+    },
+    {
+     "name": "bench.audit-entry-creation.p95",
+     "value": 0.003585147247119078,
+     "unit": "millis"
+    },
+    {
+     "name": "bench.audit-entry-creation.p99",
+     "value": 0.003638120892018779,
+     "unit": "millis"
+    },
+    {
+     "name": "bench.audit-entry-verify-hash.p50",
+     "value": 0.00281711773037827,
+     "unit": "millis"
+    },
+    {
+     "name": "bench.audit-entry-verify-hash.p95",
+     "value": 0.0028679779036827197,
+     "unit": "millis"
+    },
+    {
+     "name": "bench.audit-entry-verify-hash.p99",
+     "value": 0.0029079631728045324,
+     "unit": "millis"
+    },
+    {
+     "name": "bench.audit-log-append-chained.p50",
+     "value": 0.01032174854840621,
+     "unit": "millis"
+    },
+    {
+     "name": "bench.audit-log-append-chained.p95",
+     "value": 0.010683449337260675,
+     "unit": "millis"
+    },
+    {
+     "name": "bench.audit-log-append-chained.p99",
+     "value": 0.010737848674521351,
+     "unit": "millis"
+    },
+    {
+     "name": "bench.audit-log-append.p50",
+     "value": 0.006751991889063318,
+     "unit": "millis"
+    },
+    {
+     "name": "bench.audit-log-append.p95",
+     "value": 0.006979209677419355,
+     "unit": "millis"
+    },
+    {
+     "name": "bench.audit-log-append.p99",
+     "value": 0.007411166357452072,
+     "unit": "millis"
+    },
+    {
+     "name": "bench.audit-log-new.p50",
+     "value": 0.00312363636936256,
+     "unit": "millis"
+    },
+    {
+     "name": "bench.audit-log-new.p95",
+     "value": 0.0031789268077601408,
+     "unit": "millis"
+    },
+    {
+     "name": "bench.audit-log-new.p99",
+     "value": 0.003245002914951989,
+     "unit": "millis"
+    },
+    {
+     "name": "bench.audit-query-by-action.p50",
+     "value": 0.008418915254237288,
+     "unit": "millis"
+    },
+    {
+     "name": "bench.audit-query-by-action.p95",
+     "value": 0.008606658260159281,
+     "unit": "millis"
+    },
+    {
+     "name": "bench.audit-query-by-action.p99",
+     "value": 0.008801623708143861,
+     "unit": "millis"
+    },
+    {
+     "name": "bench.audit-query-by-actor.p50",
+     "value": 0.01377971604063312,
+     "unit": "millis"
+    },
+    {
+     "name": "bench.audit-query-by-actor.p95",
+     "value": 0.013974375952790757,
+     "unit": "millis"
+    },
+    {
+     "name": "bench.audit-query-by-actor.p99",
+     "value": 0.014039046089118375,
+     "unit": "millis"
+    },
+    {
+     "name": "bench.audit-query-by-resource.p50",
+     "value": 0.0025661614532100467,
+     "unit": "millis"
+    },
+    {
+     "name": "bench.audit-query-by-resource.p95",
+     "value": 0.0026338084683148622,
+     "unit": "millis"
+    },
+    {
+     "name": "bench.audit-query-by-resource.p99",
+     "value": 0.002703820971867008,
+     "unit": "millis"
+    },
+    {
+     "name": "bench.audit-structured-query.p50",
+     "value": 0.02555848564102564,
+     "unit": "millis"
+    },
+    {
+     "name": "bench.audit-structured-query.p95",
+     "value": 0.026112707692307693,
+     "unit": "millis"
+    },
+    {
+     "name": "bench.audit-structured-query.p99",
+     "value": 0.02642701282051282,
+     "unit": "millis"
+    },
+    {
+     "name": "cargo.downloads",
+     "value": 3186,
+     "unit": "count"
+    },
+    {
+     "name": "cargo.version.published",
+     "value": "0.2.3",
+     "unit": "text"
+    },
+    {
+     "name": "ci.pass_rate.30d",
+     "value": 0.515,
+     "unit": "ratio"
+    },
+    {
+     "name": "ci.runs_completed.30d",
+     "value": 33,
+     "unit": "count"
+    },
+    {
+     "name": "code.files",
+     "value": 13,
+     "unit": "count"
+    },
+    {
+     "name": "code.lines",
+     "value": 1781,
+     "unit": "count"
+    },
+    {
+     "name": "code.msrv",
+     "value": "1.85",
+     "unit": "text"
+    },
+    {
+     "name": "code.unsafe_blocks",
+     "value": 1,
+     "unit": "count"
+    },
+    {
+     "name": "code.unwraps",
+     "value": 72,
+     "unit": "count"
+    },
+    {
+     "name": "graph.deps_direct",
+     "value": 12,
+     "unit": "count"
+    },
+    {
+     "name": "graph.duplicate_crates",
+     "value": 18,
+     "unit": "count"
+    },
+    {
+     "name": "graph.lock_packages",
+     "value": 272,
+     "unit": "count"
+    },
+    {
+     "name": "progress.fixme",
+     "value": 0,
+     "unit": "count"
+    },
+    {
+     "name": "progress.open_issues",
+     "value": 5,
+     "unit": "count"
+    },
+    {
+     "name": "progress.todo",
+     "value": 0,
+     "unit": "count"
+    },
+    {
+     "name": "security.advisories.open",
+     "value": 11,
+     "unit": "count"
+    },
+    {
+     "name": "security.secrets_found",
+     "value": 0,
+     "unit": "count"
+    },
+    {
+     "name": "size.artifacts",
+     "value": 3,
+     "unit": "count"
+    },
+    {
+     "name": "size.largest_bytes",
+     "value": 0,
+     "unit": "bytes"
+    },
+    {
+     "name": "size.total_bytes",
+     "value": 0,
+     "unit": "bytes"
+    },
+    {
+     "name": "workspace.crate_count",
+     "value": 1,
+     "unit": "count"
+    }
+   ],
+   "collected_at": "2026-12-27T05:12:41Z"
+  }
+ },
+ "authbox": {
+  "data": {
+   "metrics": [
+    {
+     "name": "cargo.downloads",
+     "value": 552,
+     "unit": "count"
+    },
+    {
+     "name": "cargo.version.published",
+     "value": "3.1.0",
+     "unit": "text"
+    },
+    {
+     "name": "ci.pass_rate.30d",
+     "value": 0.276,
+     "unit": "ratio"
+    },
+    {
+     "name": "ci.runs_completed.30d",
+     "value": 29,
+     "unit": "count"
+    },
+    {
+     "name": "security.advisories.open",
+     "value": 11,
+     "unit": "count"
+    },
+    {
+     "name": "workspace.crate_count",
+     "value": 1,
+     "unit": "count"
+    }
+   ],
+   "collected_at": "2026-12-27T05:03:51Z"
+  }
+ },
+ "bar-store-kit": {
+  "data": {
+   "metrics": [
+    {
+     "name": "cargo.downloads",
+     "value": 32,
+     "unit": "count"
+    },
+    {
+     "name": "cargo.version.published",
+     "value": "0.3.0",
+     "unit": "text"
+    },
+    {
+     "name": "ci.pass_rate.30d",
+     "value": 0.385,
+     "unit": "ratio"
+    },
+    {
+     "name": "ci.runs_completed.30d",
+     "value": 13,
+     "unit": "count"
+    },
+    {
+     "name": "security.advisories.open",
+     "value": 0,
+     "unit": "count"
+    },
+    {
+     "name": "workspace.crate_count",
+     "value": 1,
+     "unit": "count"
+    }
+   ],
+   "collected_at": "2026-12-27T05:04:01Z"
+  }
+ },
+ "barbican": {
+  "data": {
+   "metrics": [
+    {
+     "name": "cargo.downloads",
+     "value": 2159,
+     "unit": "count"
+    },
+    {
+     "name": "cargo.version.published",
+     "value": "0.2.4",
+     "unit": "text"
+    },
+    {
+     "name": "ci.pass_rate.30d",
+     "value": 0.568,
+     "unit": "ratio"
+    },
+    {
+     "name": "ci.runs_completed.30d",
+     "value": 44,
+     "unit": "count"
+    },
+    {
+     "name": "security.advisories.open",
+     "value": 6,
+     "unit": "count"
+    },
+    {
+     "name": "workspace.crate_count",
+     "value": 1,
+     "unit": "count"
+    }
+   ],
+   "collected_at": "2026-12-27T05:03:56Z"
+  }
+ },
+ "bench-hub": {
+  "data": {
+   "metrics": [
+    {
+     "name": "ci.pass_rate.30d",
+     "value": 0.313,
+     "unit": "ratio"
+    },
+    {
+     "name": "ci.runs_completed.30d",
+     "value": 16,
+     "unit": "count"
+    },
+    {
+     "name": "security.advisories.open",
+     "value": 0,
+     "unit": "count"
+    }
+   ],
+   "collected_at": "2026-12-27T05:02:26Z"
+  }
+ },
+ "bench-kit": {
+  "data": {
+   "metrics": [
+    {
+     "name": "cargo.downloads",
+     "value": 129,
+     "unit": "count"
+    },
+    {
+     "name": "cargo.version.published",
+     "value": "0.1.0",
+     "unit": "text"
+    },
+    {
+     "name": "ci.pass_rate.30d",
+     "value": 0.769,
+     "unit": "ratio"
+    },
+    {
+     "name": "ci.runs_completed.30d",
+     "value": 13,
+     "unit": "count"
+    },
+    {
+     "name": "security.advisories.open",
+     "value": 3,
+     "unit": "count"
+    },
+    {
+     "name": "workspace.crate_count",
+     "value": 1,
+     "unit": "count"
+    }
+   ],
+   "collected_at": "2026-12-27T05:04:05Z"
+  }
+ },
+ "billing-kit": {
+  "data": {
+   "metrics": [
+    {
+     "name": "cargo.downloads",
+     "value": 913,
+     "unit": "count"
+    },
+    {
+     "name": "cargo.version.published",
+     "value": "0.2.1",
+     "unit": "text"
+    },
+    {
+     "name": "ci.pass_rate.30d",
+     "value": 0.609,
+     "unit": "ratio"
+    },
+    {
+     "name": "ci.runs_completed.30d",
+     "value": 23,
+     "unit": "count"
+    },
+    {
+     "name": "security.advisories.open",
+     "value": 0,
+     "unit": "count"
+    },
+    {
+     "name": "workspace.crate_count",
+     "value": 1,
+     "unit": "count"
+    }
+   ],
+   "collected_at": "2026-12-27T05:04:12Z"
+  }
+ },
+ "blobkit": {
+  "data": {
+   "metrics": [
+    {
+     "name": "cargo.downloads",
+     "value": 1809,
+     "unit": "count"
+    },
+    {
+     "name": "cargo.version.published",
+     "value": "0.4.3",
+     "unit": "text"
+    },
+    {
+     "name": "ci.pass_rate.30d",
+     "value": 0.771,
+     "unit": "ratio"
+    },
+    {
+     "name": "ci.runs_completed.30d",
+     "value": 35,
+     "unit": "count"
+    },
+    {
+     "name": "security.advisories.open",
+     "value": 6,
+     "unit": "count"
+    },
+    {
+     "name": "workspace.crate_count",
+     "value": 1,
+     "unit": "count"
+    }
+   ],
+   "collected_at": "2026-12-26T20:13:24Z"
+  }
+ },
+ "breaker": {
+  "data": {
+   "metrics": [
+    {
+     "name": "cargo.downloads",
+     "value": 11003,
+     "unit": "count"
+    },
+    {
+     "name": "cargo.version.published",
+     "value": "2.0.2",
+     "unit": "text"
+    },
+    {
+     "name": "ci.pass_rate.30d",
+     "value": 0.64,
+     "unit": "ratio"
+    },
+    {
+     "name": "ci.runs_completed.30d",
+     "value": 50,
+     "unit": "count"
+    },
+    {
+     "name": "security.advisories.open",
+     "value": 0,
+     "unit": "count"
+    },
+    {
+     "name": "workspace.crate_count",
+     "value": 1,
+     "unit": "count"
+    }
+   ],
+   "collected_at": "2026-12-27T05:04:23Z"
+  }
+ },
+ "cachekit": {
+  "data": {
+   "metrics": [
+    {
+     "name": "cargo.downloads",
+     "value": 789,
+     "unit": "count"
+    },
+    {
+     "name": "cargo.version.published",
+     "value": "0.5.0",
+     "unit": "text"
+    },
+    {
+     "name": "ci.pass_rate.30d",
+     "value": 0.622,
+     "unit": "ratio"
+    },
+    {
+     "name": "ci.runs_completed.30d",
+     "value": 37,
+     "unit": "count"
+    },
+    {
+     "name": "security.advisories.open",
+     "value": 5,
+     "unit": "count"
+    },
+    {
+     "name": "workspace.crate_count",
+     "value": 1,
+     "unit": "count"
+    }
+   ],
+   "collected_at": "2026-12-27T05:04:29Z"
+  }
+ },
+ "chaos-kit": {
+  "data": {
+   "metrics": [
+    {
+     "name": "cargo.downloads",
+     "value": 751,
+     "unit": "count"
+    },
+    {
+     "name": "cargo.version.published",
+     "value": "0.1.2",
+     "unit": "text"
+    },
+    {
+     "name": "ci.pass_rate.30d",
+     "value": 0.5,
+     "unit": "ratio"
+    },
+    {
+     "name": "ci.runs_completed.30d",
+     "value": 44,
+     "unit": "count"
+    },
+    {
+     "name": "security.advisories.open",
+     "value": 0,
+     "unit": "count"
+    },
+    {
+     "name": "workspace.crate_count",
+     "value": 1,
+     "unit": "count"
+    }
+   ],
+   "collected_at": "2026-12-27T05:04:33Z"
+  }
+ },
+ "civil-date": {
+  "data": {
+   "metrics": [
+    {
+     "name": "cargo.downloads",
+     "value": 657,
+     "unit": "count"
+    },
+    {
+     "name": "cargo.version.published",
+     "value": "0.2.0",
+     "unit": "text"
+    },
+    {
+     "name": "ci.pass_rate.30d",
+     "value": 0.174,
+     "unit": "ratio"
+    },
+    {
+     "name": "ci.runs_completed.30d",
+     "value": 23,
+     "unit": "count"
+    },
+    {
+     "name": "code.files",
+     "value": 6,
+     "unit": "count"
+    },
+    {
+     "name": "code.lines",
+     "value": 1037,
+     "unit": "count"
+    },
+    {
+     "name": "code.msrv",
+     "value": "1.85",
+     "unit": "text"
+    },
+    {
+     "name": "code.unsafe_blocks",
+     "value": 2,
+     "unit": "count"
+    },
+    {
+     "name": "code.unwraps",
+     "value": 13,
+     "unit": "count"
+    },
+    {
+     "name": "graph.deps_direct",
+     "value": 2,
+     "unit": "count"
+    },
+    {
+     "name": "graph.duplicate_crates",
+     "value": 1,
+     "unit": "count"
+    },
+    {
+     "name": "graph.lock_packages",
+     "value": 74,
+     "unit": "count"
+    },
+    {
+     "name": "progress.fixme",
+     "value": 0,
+     "unit": "count"
+    },
+    {
+     "name": "progress.open_issues",
+     "value": 0,
+     "unit": "count"
+    },
+    {
+     "name": "progress.todo",
+     "value": 0,
+     "unit": "count"
+    },
+    {
+     "name": "security.advisories.open",
+     "value": 3,
+     "unit": "count"
+    },
+    {
+     "name": "security.secrets_found",
+     "value": 0,
+     "unit": "count"
+    },
+    {
+     "name": "workspace.crate_count",
+     "value": 1,
+     "unit": "count"
+    }
+   ],
+   "collected_at": "2026-12-27T05:09:21Z"
+  }
+ },
+ "conformance-kit": {
+  "data": {
+   "metrics": [
+    {
+     "name": "cargo.downloads",
+     "value": 89,
+     "unit": "count"
+    },
+    {
+     "name": "cargo.version.published",
+     "value": "0.1.0",
+     "unit": "text"
+    },
+    {
+     "name": "ci.pass_rate.30d",
+     "value": 0.1,
+     "unit": "ratio"
+    },
+    {
+     "name": "ci.runs_completed.30d",
+     "value": 10,
+     "unit": "count"
+    },
+    {
+     "name": "security.advisories.open",
+     "value": 0,
+     "unit": "count"
+    },
+    {
+     "name": "workspace.crate_count",
+     "value": 1,
+     "unit": "count"
+    }
+   ],
+   "collected_at": "2026-12-27T05:01:56Z"
+  }
  },
  "fetch-kit": {
   "data": {
-   "collected_at": "2026-12-21T09:33:29Z",
-   "commit": "89bf496",
-   "families": {
-    "cargo": {
-     "data": {
-      "crate": "fetch-kit",
-      "downloads": 2499,
-      "downloads_recent": 2495,
-      "source": "https://crates.io/crates/fetch-kit",
-      "status": "ok",
-      "version_local": "0.2.4",
-      "version_published": "0.2.4",
-      "workspace_crates": 1
-     },
-     "fmt": "estate.data",
-     "kind": "estate.metrics.cargo",
-     "updated_at": "2026-12-21T09:33:26Z",
-     "ver": 1
-    },
-    "ci": {
-     "data": {
-      "last_failure": {
-       "at": "2026-12-19T06:07:22Z",
-       "workflow": "CI"
-      },
-      "pass_rate": 0.603,
-      "repo": "WyattAu/fetch-kit",
-      "runs_completed": 58,
-      "runs_success": 35,
-      "source": "https://github.com/WyattAu/fetch-kit/actions",
-      "status": "ok",
-      "window_days": 30
-     },
-     "fmt": "estate.data",
-     "kind": "estate.metrics.ci",
-     "updated_at": "2026-12-21T09:33:27Z",
-     "ver": 1
-    },
-    "security": {
-     "data": {
-      "advisories": [
-       {
-        "id": "RUSTSEC-2026-0523",
-        "package": "quinn-proto",
-        "title": "MAX_STREAM_DATA frame can open streams beyond the stream limit"
-       },
-       {
-        "id": "RUSTSEC-2026-0524",
-        "package": "quinn-proto",
-        "title": "Long Retry token can panic or exhaust memory in a QUIC client"
-       },
-       {
-        "id": "RUSTSEC-2026-0538",
-        "package": "quinn-udp",
-        "title": "Receive loop can spin after a truncated datagram"
-       },
-       {
-        "id": "RUSTSEC-2026-0649",
-        "package": "serde_json",
-        "title": "Deserializing RawValue from Map skips JSON validation"
-       },
-       {
-        "id": "RUSTSEC-2026-0650",
-        "package": "serde_json",
-        "title": "Parsing Value from untrusted input can overflow stack"
-       },
-       {
-        "id": "RUSTSEC-2026-0659",
-        "package": "serde_json",
-        "title": "Deserialization of `bool` in a map key can produce non-UTF-8 error message"
-       }
-      ],
-      "advisories_open": 6,
-      "source": "cargo audit (fetch-kit)",
-      "status": "ok"
-     },
-     "fmt": "estate.data",
-     "kind": "estate.metrics.security",
-     "updated_at": "2026-12-21T09:33:29Z",
-     "ver": 1
-    }
-   },
    "metrics": [
     {
-     "label": "measured",
-     "name": "cargo.version.published",
-     "source": "https://crates.io/crates/fetch-kit",
-     "unit": "text",
-     "value": "0.2.4"
+     "name": "bench.client-build-with-base-url.p50",
+     "value": 2.7334538823529413,
+     "unit": "millis"
     },
     {
-     "label": "measured",
+     "name": "bench.client-build-with-base-url.p95",
+     "value": 3.0768402352941178,
+     "unit": "millis"
+    },
+    {
+     "name": "bench.client-build-with-base-url.p99",
+     "value": 3.161896764705882,
+     "unit": "millis"
+    },
+    {
+     "name": "bench.client-build.p50",
+     "value": 2.838618294117647,
+     "unit": "millis"
+    },
+    {
+     "name": "bench.client-build.p95",
+     "value": 3.434429117647059,
+     "unit": "millis"
+    },
+    {
+     "name": "bench.client-build.p99",
+     "value": 3.674971117647059,
+     "unit": "millis"
+    },
+    {
+     "name": "bench.client-builder-chaining.p50",
+     "value": 2.780030466666666,
+     "unit": "millis"
+    },
+    {
+     "name": "bench.client-builder-chaining.p95",
+     "value": 4.2172862,
+     "unit": "millis"
+    },
+    {
+     "name": "bench.client-builder-chaining.p99",
+     "value": 4.591896733333334,
+     "unit": "millis"
+    },
+    {
+     "name": "bench.client-builder-default.p50",
+     "value": 0.00011426234957824484,
+     "unit": "millis"
+    },
+    {
+     "name": "bench.client-builder-default.p95",
+     "value": 0.000151934905503873,
+     "unit": "millis"
+    },
+    {
+     "name": "bench.client-builder-default.p99",
+     "value": 0.00016145370161938668,
+     "unit": "millis"
+    },
+    {
+     "name": "bench.client-builder-with-options.p50",
+     "value": 0.00015263328536928113,
+     "unit": "millis"
+    },
+    {
+     "name": "bench.client-builder-with-options.p95",
+     "value": 0.0001952603627597001,
+     "unit": "millis"
+    },
+    {
+     "name": "bench.client-builder-with-options.p99",
+     "value": 0.00022367686072428163,
+     "unit": "millis"
+    },
+    {
      "name": "cargo.downloads",
-     "source": "https://crates.io/crates/fetch-kit",
-     "unit": "count",
-     "value": 2499
+     "value": 2862,
+     "unit": "count"
     },
     {
-     "label": "measured",
-     "name": "workspace.crate_count",
-     "source": "cargo metadata",
-     "unit": "count",
-     "value": 1
+     "name": "cargo.version.published",
+     "value": "0.2.4",
+     "unit": "text"
     },
     {
-     "label": "measured",
      "name": "ci.pass_rate.30d",
-     "source": "https://github.com/WyattAu/fetch-kit/actions",
-     "unit": "ratio",
-     "value": 0.603
+     "value": 0.603,
+     "unit": "ratio"
     },
     {
-     "label": "measured",
      "name": "ci.runs_completed.30d",
-     "source": "https://github.com/WyattAu/fetch-kit/actions",
-     "unit": "count",
-     "value": 58
+     "value": 58,
+     "unit": "count"
     },
     {
-     "label": "measured",
+     "name": "code.files",
+     "value": 15,
+     "unit": "count"
+    },
+    {
+     "name": "code.lines",
+     "value": 4348,
+     "unit": "count"
+    },
+    {
+     "name": "code.msrv",
+     "value": "1.85",
+     "unit": "text"
+    },
+    {
+     "name": "code.unsafe_blocks",
+     "value": 1,
+     "unit": "count"
+    },
+    {
+     "name": "code.unwraps",
+     "value": 112,
+     "unit": "count"
+    },
+    {
+     "name": "graph.deps_direct",
+     "value": 16,
+     "unit": "count"
+    },
+    {
+     "name": "graph.duplicate_crates",
+     "value": 7,
+     "unit": "count"
+    },
+    {
+     "name": "graph.lock_packages",
+     "value": 265,
+     "unit": "count"
+    },
+    {
+     "name": "progress.fixme",
+     "value": 0,
+     "unit": "count"
+    },
+    {
+     "name": "progress.open_issues",
+     "value": 8,
+     "unit": "count"
+    },
+    {
+     "name": "progress.todo",
+     "value": 0,
+     "unit": "count"
+    },
+    {
      "name": "security.advisories.open",
-     "source": "cargo audit",
-     "unit": "count",
-     "value": 6
+     "value": 0,
+     "unit": "count"
+    },
+    {
+     "name": "security.secrets_found",
+     "value": 0,
+     "unit": "count"
+    },
+    {
+     "name": "size.artifacts",
+     "value": 3,
+     "unit": "count"
+    },
+    {
+     "name": "size.largest_bytes",
+     "value": 0,
+     "unit": "bytes"
+    },
+    {
+     "name": "size.total_bytes",
+     "value": 0,
+     "unit": "bytes"
+    },
+    {
+     "name": "workspace.crate_count",
+     "value": 1,
+     "unit": "count"
     }
    ],
-   "repo": "fetch-kit",
-   "repo_slug": "WyattAu/fetch-kit"
-  },
-  "fmt": "estate.data",
-  "kind": "estate.metrics.snapshot",
-  "updated_at": "2026-12-21T09:33:29Z",
-  "ver": 1
+   "collected_at": "2026-12-27T05:07:36Z"
+  }
+ },
+ "sql-kit": {
+  "data": {
+   "metrics": [
+    {
+     "name": "cargo.downloads",
+     "value": 2,
+     "unit": "count"
+    },
+    {
+     "name": "cargo.version.published",
+     "value": "0.1.0",
+     "unit": "text"
+    },
+    {
+     "name": "ci.pass_rate.30d",
+     "value": 0.571,
+     "unit": "ratio"
+    },
+    {
+     "name": "ci.runs_completed.30d",
+     "value": 21,
+     "unit": "count"
+    },
+    {
+     "name": "security.advisories.open",
+     "value": 0,
+     "unit": "count"
+    },
+    {
+     "name": "workspace.crate_count",
+     "value": 1,
+     "unit": "count"
+    }
+   ],
+   "collected_at": "2026-12-26T20:11:32Z"
+  }
  },
  "tape-kit": {
   "data": {
-   "collected_at": "2026-12-21T09:33:34Z",
-   "commit": "af9a8c0",
-   "families": {
-    "cargo": {
-     "data": {
-      "crate": "tape-kit",
-      "downloads": 2,
-      "downloads_recent": 2,
-      "source": "https://crates.io/crates/tape-kit",
-      "status": "ok",
-      "version_local": "0.1.0",
-      "version_published": "0.1.0",
-      "workspace_crates": 1
-     },
-     "fmt": "estate.data",
-     "kind": "estate.metrics.cargo",
-     "updated_at": "2026-12-21T09:33:32Z",
-     "ver": 1
-    },
-    "ci": {
-     "data": {
-      "last_failure": {
-       "at": "2026-12-20T01:00:17Z",
-       "workflow": "CI"
-      },
-      "pass_rate": 0.238,
-      "repo": "WyattAu/tape-kit",
-      "runs_completed": 21,
-      "runs_success": 5,
-      "source": "https://github.com/WyattAu/tape-kit/actions",
-      "status": "ok",
-      "window_days": 30
-     },
-     "fmt": "estate.data",
-     "kind": "estate.metrics.ci",
-     "updated_at": "2026-12-21T09:33:33Z",
-     "ver": 1
-    },
-    "security": {
-     "data": {
-      "advisories": [],
-      "advisories_open": 0,
-      "source": "cargo audit (tape-kit)",
-      "status": "ok"
-     },
-     "fmt": "estate.data",
-     "kind": "estate.metrics.security",
-     "updated_at": "2026-12-21T09:33:34Z",
-     "ver": 1
-    }
-   },
    "metrics": [
     {
-     "label": "measured",
-     "name": "cargo.version.published",
-     "source": "https://crates.io/crates/tape-kit",
-     "unit": "text",
-     "value": "0.1.0"
-    },
-    {
-     "label": "measured",
      "name": "cargo.downloads",
-     "source": "https://crates.io/crates/tape-kit",
-     "unit": "count",
-     "value": 2
+     "value": 2,
+     "unit": "count"
     },
     {
-     "label": "measured",
-     "name": "workspace.crate_count",
-     "source": "cargo metadata",
-     "unit": "count",
-     "value": 1
+     "name": "cargo.version.published",
+     "value": "0.1.0",
+     "unit": "text"
     },
     {
-     "label": "measured",
      "name": "ci.pass_rate.30d",
-     "source": "https://github.com/WyattAu/tape-kit/actions",
-     "unit": "ratio",
-     "value": 0.238
+     "value": 0.161,
+     "unit": "ratio"
     },
     {
-     "label": "measured",
      "name": "ci.runs_completed.30d",
-     "source": "https://github.com/WyattAu/tape-kit/actions",
-     "unit": "count",
-     "value": 21
+     "value": 31,
+     "unit": "count"
     },
     {
-     "label": "measured",
      "name": "security.advisories.open",
-     "source": "cargo audit",
-     "unit": "count",
-     "value": 0
+     "value": 0,
+     "unit": "count"
+    },
+    {
+     "name": "workspace.crate_count",
+     "value": 1,
+     "unit": "count"
     }
    ],
-   "repo": "tape-kit",
-   "repo_slug": "WyattAu/tape-kit"
-  },
-  "fmt": "estate.data",
-  "kind": "estate.metrics.snapshot",
-  "updated_at": "2026-12-21T09:33:34Z",
-  "ver": 1
+   "collected_at": "2026-12-26T20:11:17Z"
+  }
+ },
+ "uring-kit": {
+  "data": {
+   "metrics": [
+    {
+     "name": "bench.buffer-pool-take-release.p50",
+     "value": 0.0016640936292054403,
+     "unit": "millis"
+    },
+    {
+     "name": "bench.buffer-pool-take-release.p95",
+     "value": 0.00191421175045427,
+     "unit": "millis"
+    },
+    {
+     "name": "bench.buffer-pool-take-release.p99",
+     "value": 0.0022303641417322833,
+     "unit": "millis"
+    },
+    {
+     "name": "bench.relay-spsc-handoff.p50",
+     "value": 0.001380993723344331,
+     "unit": "millis"
+    },
+    {
+     "name": "bench.relay-spsc-handoff.p95",
+     "value": 0.0019363900012436264,
+     "unit": "millis"
+    },
+    {
+     "name": "bench.relay-spsc-handoff.p99",
+     "value": 0.0021658601307189542,
+     "unit": "millis"
+    },
+    {
+     "name": "bench.ring-op-roundtrip.write-read-fixed-32b.p50",
+     "value": 0.0012399232512036252,
+     "unit": "millis"
+    },
+    {
+     "name": "bench.ring-op-roundtrip.write-read-fixed-32b.p95",
+     "value": 0.0017421390965732086,
+     "unit": "millis"
+    },
+    {
+     "name": "bench.ring-op-roundtrip.write-read-fixed-32b.p99",
+     "value": 0.0018966569500074172,
+     "unit": "millis"
+    },
+    {
+     "name": "bench.splice-pump.pipe-to-devnull-64k.p50",
+     "value": 0.007346932954545454,
+     "unit": "millis"
+    },
+    {
+     "name": "bench.splice-pump.pipe-to-devnull-64k.p95",
+     "value": 0.009659925731895225,
+     "unit": "millis"
+    },
+    {
+     "name": "bench.splice-pump.pipe-to-devnull-64k.p99",
+     "value": 0.009929330253353205,
+     "unit": "millis"
+    },
+    {
+     "name": "cargo.downloads",
+     "value": 1540,
+     "unit": "count"
+    },
+    {
+     "name": "cargo.version.published",
+     "value": "0.2.7",
+     "unit": "text"
+    },
+    {
+     "name": "ci.pass_rate.30d",
+     "value": 0.407,
+     "unit": "ratio"
+    },
+    {
+     "name": "ci.runs_completed.30d",
+     "value": 59,
+     "unit": "count"
+    },
+    {
+     "name": "code.files",
+     "value": 19,
+     "unit": "count"
+    },
+    {
+     "name": "code.lines",
+     "value": 4736,
+     "unit": "count"
+    },
+    {
+     "name": "code.msrv",
+     "value": "1.85",
+     "unit": "text"
+    },
+    {
+     "name": "code.unsafe_blocks",
+     "value": 113,
+     "unit": "count"
+    },
+    {
+     "name": "code.unwraps",
+     "value": 218,
+     "unit": "count"
+    },
+    {
+     "name": "graph.deps_direct",
+     "value": 10,
+     "unit": "count"
+    },
+    {
+     "name": "graph.duplicate_crates",
+     "value": 1,
+     "unit": "count"
+    },
+    {
+     "name": "graph.lock_packages",
+     "value": 82,
+     "unit": "count"
+    },
+    {
+     "name": "progress.fixme",
+     "value": 0,
+     "unit": "count"
+    },
+    {
+     "name": "progress.open_issues",
+     "value": 7,
+     "unit": "count"
+    },
+    {
+     "name": "progress.todo",
+     "value": 0,
+     "unit": "count"
+    },
+    {
+     "name": "security.advisories.open",
+     "value": 3,
+     "unit": "count"
+    },
+    {
+     "name": "security.secrets_found",
+     "value": 0,
+     "unit": "count"
+    },
+    {
+     "name": "size.artifacts",
+     "value": 3,
+     "unit": "count"
+    },
+    {
+     "name": "size.largest_bytes",
+     "value": 0,
+     "unit": "bytes"
+    },
+    {
+     "name": "size.total_bytes",
+     "value": 0,
+     "unit": "bytes"
+    },
+    {
+     "name": "workspace.crate_count",
+     "value": 1,
+     "unit": "count"
+    }
+   ],
+   "collected_at": "2026-12-27T05:09:40Z"
+  }
  }
 }

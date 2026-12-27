@@ -22,10 +22,6 @@ const targets = [
   ["docs/index.json", "estate.docs.index.json"],
 ];
 
-// Pilot repo snapshots (estate-metrics Phase 0): one status block per
-// repo that has a committed snapshot. Unknown repos are simply absent.
-const snapshotRepos = ["fetch-kit", "civil-date", "tape-kit"];
-
 let drift = 0;
 for (const [remote, local] of targets) {
   const res = await fetch(`${RAW}/${remote}`);
@@ -52,11 +48,34 @@ for (const [remote, local] of targets) {
     console.log(`sync-estate: wrote ${local} (${body.length} bytes)`);
   }
 }
-// Merge the pilot snapshots into one file.
+// Repo snapshots (estate-metrics): every repo in the warehouse, via the
+// read API. Shape-normalized to what the directory app consumes
+// ({data: {metrics: [{name, value, unit}], collected_at}}).
+const API =
+  process.env.ESTATE_API ||
+  "https://estate-metrics-worker.wyatt-au.workers.dev/api/estate";
 const snapshots = {};
-for (const repo of snapshotRepos) {
-  const res = await fetch(`https://raw.githubusercontent.com/WyattAu/${repo}/main/.estate/metrics/snapshot.json`);
-  if (res.ok) snapshots[repo] = JSON.parse(await res.text());
+const reposRes = await fetch(`${API}/repos`);
+if (reposRes.ok) {
+  const { repos = [] } = await reposRes.json();
+  for (const repo of repos) {
+    const res = await fetch(`${API}/repos/${encodeURIComponent(repo)}`);
+    if (!res.ok) continue;
+    const body = await res.json();
+    const metrics = (body.metrics ?? []).map((m) => ({
+      name: m.metric,
+      value: m.value_num ?? m.value_text,
+      unit: m.unit,
+    }));
+    const collected_at = body.metrics?.[0]?.collected_at ?? "";
+    if (metrics.length > 0) {
+      snapshots[repo] = { data: { metrics, collected_at } };
+    }
+  }
+} else {
+  console.error(
+    `sync-estate: warehouse API ${reposRes.status}; keeping committed snapshots`,
+  );
 }
 const snapPath = join(DATA, "snapshots.json");
 const sorted = Object.fromEntries(Object.entries(snapshots).sort());
@@ -66,9 +85,17 @@ if (check) {
   try {
     current = await Bun.file(snapPath).text();
   } catch {}
-  const norm = (t) => (t ?? "").replace(/"collected_at": "[^"]*"/g, '"collected_at": "X"');
+  // Values change with every ingest by design; the gate guards
+  // structure (same repo set), not data freshness.
+  const norm = (t) => {
+    try {
+      return JSON.stringify(Object.keys(JSON.parse(t)).sort());
+    } catch {
+      return t ?? "";
+    }
+  };
   if (norm(current) !== norm(snapBody)) {
-    console.error("sync-estate: snapshots.json: stale; run node scripts/sync-estate.mjs");
+    console.error("sync-estate: snapshots.json: repo set drifted; run node scripts/sync-estate.mjs");
     drift += 1;
   }
 } else {
